@@ -1809,7 +1809,7 @@ window.MEMORIES = {
       id: "poni",
       label: "Pakai poni",
       text: "Dia pakai poni, dan itu LUAR BIASAAA cantiknya!!!",
-      date: "2026-11-15",
+      date: "2026-11-19",
       from: "long-hair"
     },
     {
@@ -2021,6 +2021,105 @@ window.MEMORIES = {
       text: "Dia jelek kalau lagi gak kangen sama gua aja sih, kayaknya.",
       date: "2026-11-26",
       from: "miss-her"
+    },
+    {
+      id: "dilibatkan",
+      label: "Senang dilibatkan",
+      text: "Dia selalu senang kalau dilibatkan dalam hal-hal kecil sekalipun.",
+      date: "2026-12-01",
+      from: "tag-along"
+    },
+    {
+      id: "hal-kecil-happy",
+      label: "Hal kecil bikin dia happy",
+      text: "Kadang hal kecil aja bisa bikin dia kelihatan happy.",
+      date: "2026-12-01",
+      from: "dilibatkan"
+    },
+    {
+      id: "kangen-ditinggal",
+      label: "Kangen karena ditinggal",
+      text: "Sering dibikin kangen sama cantik ku karena ditinggal tidur dan pergi.",
+      date: "2026-12-01",
+      from: "miss-her"
+    },
+    {
+      id: "bilang-peres",
+      label: "Selalu bilang 'peres'",
+      text: "Dia selalu bilang 'peres' kalau dipuji, padahal gak peres, dan jarang banget ngasih compliment ke orang lain.",
+      date: "2026-12-01",
+      from: "definisi-cantik"
+    },
+    {
+      id: "salting-sayang",
+      label: "Salting dipanggil sayang",
+      text: "Sampai sekarang gua masih aja salting kalau dipanggil sayang. Makanya mau coba buat terbiasa, hahaha.",
+      date: "2026-12-01",
+      from: "panggilan-manis"
+    },
+    {
+      id: "sepatu-samaan",
+      label: "Sepatu baru yang samaan",
+      text: "Kita punya sepatu baru yang samaan, dan keliatan COCOK banget sama kakinya, sama semua-semuanya. Pake sepatu aja juga CANTIK banget sih.",
+      date: "2026-12-01",
+      from: "red-flats"
+    },
+    {
+      id: "akhirnya-rawa-belong",
+      label: "Akhirnya ke Rawa Belong",
+      text: "Seneng banget akhirnya ke Rawa Belong buat beli bunga, hehehe. SENENG banget juga karena cantik ku suka sama bunganya. Tapi bunganya kalah cantik sih sama cantik ku.",
+      date: "2026-12-01",
+      from: "rawa-belong",
+      links: ["flowers"]
+    },
+    {
+      id: "ngomel-mulu",
+      label: "Ngomel-ngomel mulu",
+      text: "Ngomel-ngomel mulu kadang, hehe.",
+      date: "2026-12-01",
+      from: "ngomong-kayak-marah"
+    },
+    {
+      id: "nurutin-nemenin",
+      label: "Nurutin dan nemenin",
+      text: "Suka dan seneng banget kalau bisa nurutin atau nemenin apa yang lagi dipengen cantik ku, karena mukanya lucu banget kalau lagi seneng, hahaha.",
+      date: "2026-12-01",
+      from: "spoil-her"
+    },
+    {
+      id: "jarang-kangen",
+      label: "Jarang kangen sama gua",
+      text: "Tapi dia jarang banget kangen sama gua, ckckck. Kayaknya harus usaha lebih lagi, hmmm.",
+      date: "2026-12-01",
+      from: "jelek-kalau-gak-kangen"
+    },
+    {
+      id: "pegang-squishy",
+      label: "Pegang my squishy",
+      text: "Seneng kalau berdua sama cantik ku, hehehehe, karena bisa pegang my squishy alias pipinya.",
+      date: "2026-12-01",
+      from: "cheeks"
+    },
+    {
+      id: "belum-ngantuk",
+      label: "Bilangnya belum ngantuk",
+      text: "Bilangnya 'belum ngantuk', tapi 1 menit kemudian udah tidur duluan, HMMMMMM.",
+      date: "2026-12-01",
+      from: "gampang-tidur"
+    },
+    {
+      id: "sering-kangen",
+      label: "Sekarang sering kangen",
+      text: "Sekarang jadi sering banget kangen sama cantik ku, hehehe, padahal habis ketemu. Jadi malu keliatan bucinnya.",
+      date: "2026-12-01",
+      from: "kangen-ditinggal"
+    },
+    {
+      id: "semoga-bahagia",
+      label: "Semoga bahagia selalu",
+      text: "Semoga cantik ku bahagia selalu dan selalu dipermudah hidupnya, dan semoga gua sehat selalu supaya bisa terus menyenangkan dan nemenin cantik ku, hahaha.",
+      date: "2026-12-01",
+      from: "doa-untuknya"
     }
   ]
 };
