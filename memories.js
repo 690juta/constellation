@@ -37,6 +37,20 @@
 window.MEMORIES = {
   title: "A Constellation of You",
   subtitle: "{n} stars, and counting",
+  // names shown on the star chart when she zooms in (key = the id of a family's first star)
+  families: {
+    "looks": "The Portrait", "food": "The Table", "tender": "The Tender Heart", "oct-12": "The Night of the Stars",
+    "friends": "The Circle", "straightforward": "The Honest Line", "drinks": "The Cup", "birthday": "The Birthday Tide",
+    "love-languages": "The Gift", "smart": "The Lantern", "oct-17": "The Quiet Dinner", "poker-face": "The Blush",
+    "animals": "The Menagerie", "bag-charms": "The Charms", "eye-on-her": "The First Glance", "hope": "The Wish",
+    "flirting": "The Tease", "miss-her": "The Missing", "kecelakaan-kecil": "The Watchful", "thrillers": "The Screen",
+    "hard-times": "The Long Walk", "trying-new": "The Explorer", "voice": "The Song", "calm": "The Still Water",
+    "dark-sleep": "The Night Sleeper", "unhurried": "The Slow Hours", "listening": "The Listener", "rough-days": "The Distance",
+    "proud": "The Pride", "ribs": "The Grill", "colors": "The Palette", "childhood": "The Little One",
+    "tag-along": "The Companion", "introvert": "The Quiet One", "into-me": "The Pull", "firstborn": "The Eldest",
+    "flowers": "The Bouquet", "jogja": "The Journey", "bete-libur": "The Calendar", "music": "The Orchestra",
+    "wakes-dawn": "The Dawn", "scent": "The Fragrance", "polka-dots": "The Dots"
+  },
   intro: {
     kicker: "Something I made for you",
     heading: "A Constellation of You",
@@ -55,6 +69,7 @@ window.MEMORIES = {
       "Even constellations change. The stars slowly drift, and over tens of thousands of years the shapes we know will stretch into new ones. I think that's why this sky is allowed to keep changing too.",
       "Each star is one memory. Tap a star to read it. A line shows where one memory grew out of another, and each color is a little family of stars that belong together.",
       "It isn't finished. Whenever I notice something new, a new star will appear, and for a week it will glow so you can find it.",
+      "Pinch or scroll to zoom in. If a shooting star drifts by, try tapping it. You may catch a memory.",
       "Take your time. If you'd like a song to wander with, tap Music in the corner."
     ],
     speed: 25,
