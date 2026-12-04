@@ -108,14 +108,47 @@
   header { transition: opacity 1.2s ease 0.4s; }
   body.has-cover header { opacity: 0; }
 
-  #restart, #collapseBtn {
+  #restart, #collapseBtn, #tools button {
     min-height: 44px; margin: 0.3rem 0 0 -0.6rem; padding: 0 0.6rem;
     border: 0; border-radius: 999px; background: none; color: var(--dim);
     font: 400 0.85rem var(--sans); cursor: pointer; pointer-events: auto;
   }
-  #restart:hover, #collapseBtn:hover { color: var(--ink); }
-  #restart:focus-visible, #collapseBtn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  #restart:hover, #collapseBtn:hover, #tools button:hover { color: var(--ink); }
+  #restart:focus-visible, #collapseBtn:focus-visible, #tools button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
   #collapseBtn { margin-left: 0.4rem; }
+  #tools { display: flex; flex-wrap: wrap; margin-left: -0.6rem; }
+  #tools[hidden], #searchbar[hidden], #timebar[hidden] { display: none; }
+  #tools button[hidden] { display: none; }
+  #tools button[aria-pressed="false"] { opacity: 0.6; }
+  #searchbar {
+    display: flex; align-items: center; gap: 0.5rem; max-width: 22rem; margin: 0.3rem 0 0;
+    padding: 0.15rem 0.3rem 0.15rem 0.95rem; pointer-events: auto;
+    border: 1px solid rgba(245, 238, 220, 0.25); border-radius: 999px; background: var(--panel);
+  }
+  #searchbar input {
+    flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink);
+    font: 400 16px var(--sans); padding: 0.45rem 0;
+  }
+  #searchbar input::placeholder { color: var(--dim); }
+  #qcount { font-size: 0.8rem; color: var(--gold); white-space: nowrap; }
+  #qclose, #tclose, #tplay {
+    width: 40px; height: 40px; flex: none; border: 0; border-radius: 50%; background: transparent;
+    color: var(--dim); font-size: 1.2rem; line-height: 1; cursor: pointer;
+  }
+  #qclose:hover, #tclose:hover, #tplay:hover { color: var(--ink); }
+  #timebar {
+    position: fixed; left: 50%; transform: translateX(-50%); z-index: 5;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 0.9rem);
+    width: min(540px, calc(100% - 1.2rem)); display: flex; align-items: center; gap: 0.4rem;
+    padding: 0.25rem 0.5rem 0.25rem 0.4rem; border-radius: 999px;
+    background: var(--panel); border: 1px solid rgba(244, 220, 158, 0.25);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  }
+  #tplay { color: var(--gold); font-size: 1rem; }
+  #trange { flex: 1; min-width: 0; accent-color: #f4dc9e; }
+  #tlabel { font-size: 0.78rem; color: var(--dim); min-width: 7.5rem; text-align: right; white-space: nowrap; }
+  body.timemode #card { bottom: calc(env(safe-area-inset-bottom, 0px) + 4.2rem); border-radius: 18px; }
+  #searchbar button:focus-visible, #timebar button:focus-visible, #timebar input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
   #cover {
     position: fixed; inset: 0; z-index: 6;
@@ -187,6 +220,17 @@
     <p class="count" id="count"></p>
     <button id="restart" type="button" hidden>&larr; Back to start</button>
     <button id="collapseBtn" type="button" hidden>Collapse group</button>
+    <div id="tools" hidden>
+      <button type="button" id="searchBtn">Search</button>
+      <button type="button" id="timeBtn">Time travel</button>
+      <button type="button" id="chimeBtn" aria-pressed="true">Chimes: on</button>
+      <button type="button" id="viewBtn" hidden>Reset view</button>
+    </div>
+    <div id="searchbar" hidden>
+      <input id="q" type="search" placeholder="Search memories, e.g. sushi" autocomplete="off" enterkeyhint="search" aria-label="Search memories">
+      <span id="qcount"></span>
+      <button type="button" id="qclose" aria-label="Close search">&times;</button>
+    </div>
   </header>
 
   <button id="music" type="button" aria-pressed="false" aria-label="Play music">
@@ -204,6 +248,13 @@
   </main>
 
   <p id="empty">No stars yet. Add your first memory in memories.js.</p>
+
+  <div id="timebar" hidden>
+    <button type="button" id="tplay" aria-label="Play">&#9654;</button>
+    <input id="trange" type="range" min="1" max="1" value="1" step="1" aria-label="Time travel">
+    <span id="tlabel"></span>
+    <button type="button" id="tclose" aria-label="Close time travel">&times;</button>
+  </div>
 
   <section id="card" aria-live="polite" aria-label="Memory">
     <button class="close" id="close" aria-label="Close">&times;</button>
@@ -241,6 +292,16 @@
   var began = true, t0 = null, pendingShoot = false, shoot = [], ambientAt = 0;
   var restartBtn = document.getElementById("restart");
   var collapseBtn = document.getElementById("collapseBtn");
+  var tools = document.getElementById("tools"), searchBtn = document.getElementById("searchBtn"),
+      timeBtn = document.getElementById("timeBtn"), chimeBtn = document.getElementById("chimeBtn"),
+      viewBtn = document.getElementById("viewBtn"), searchbar = document.getElementById("searchbar"),
+      qEl = document.getElementById("q"), qCount = document.getElementById("qcount"),
+      timebar = document.getElementById("timebar"), tplay = document.getElementById("tplay"),
+      trange = document.getElementById("trange"), tlabel = document.getElementById("tlabel");
+  var famNames = data.families || {};
+  var UZ = 1, UZt = 1, timeK = null, timePlaying = false, queryActive = false, chimeOn = true;
+  var matchList = [], matchPos = -1, bursts = [], caught = {}, lastFrameT = 0, viewOff = false;
+  var tilt = { x: 0, y: 0 }, mw = null;
   // on phones, each group of stars folds into its first star; tap to open it
   var collapseMode = false, openRoot = null, Z = 1, Zt = 1;
   var SPREAD = 1.5, EXPAND_ZOOM = 1.8;
@@ -250,7 +311,8 @@
     var oldCover = document.getElementById("cover");
     if (oldCover && oldCover.parentNode) oldCover.parentNode.removeChild(oldCover);
     began = false;
-    restartBtn.hidden = true;
+    restartBtn.hidden = true; tools.hidden = true;
+    if (typeof closeTime === "function") { closeTime(); closeSearch(); }
 
     var cover = document.createElement("section");
     cover.id = "cover"; cover.setAttribute("aria-label", "Introduction");
@@ -298,8 +360,9 @@
       cover.classList.add("gone");
       document.body.classList.remove("has-cover");
       world.removeAttribute("inert");
-      restartBtn.hidden = false;
+      restartBtn.hidden = false; tools.hidden = false;
       began = true; t0 = null; pendingShoot = true;
+      askTilt();
       setTimeout(function () { if (cover.parentNode) cover.parentNode.removeChild(cover); }, 1200);
     });
     next.focus();
@@ -333,7 +396,7 @@
 
   /* ---------- layout in "world" units (stable: depends only on list order + ids) ---------- */
   var byId = {};
-  items.forEach(function (it, i) { it.idx = i; it.kids = 0; byId[it.id] = it; });
+  items.forEach(function (it, i) { it.idx = i; it.kids = 0; it.tv = 1; it.sf = 1; it.match = false; byId[it.id] = it; });
 
   var placed = [], roots = 0;
   items.forEach(function (it) {
@@ -364,18 +427,18 @@
   // a group = one starting star plus everything that grew from it
   items.forEach(function (it) { it.root = it.parent ? it.parent.root : it; it.members = it.members || 0; });
   items.forEach(function (it) { if (it.root !== it) it.root.members++; });
-  items.forEach(function (it) { if (it.root === it) { it.e = 1; it.eT = 1; } });
+  items.forEach(function (it) { if (it.root === it) { it.e = 1; it.eT = 1; it.vm = it.members; it.mm = 0; } });
 
   var rootList = items.filter(function (it) { return it.root === it; });
 
   function resetGroups() {
-    openRoot = null; Z = Zt = 1;
+    openRoot = null; Z = Zt = 1; UZ = UZt = 1;
     items.forEach(function (it) { if (it.root === it) { it.e = it.eT = collapseMode ? 0 : 1; } });
     collapseBtn.hidden = true;
   }
   function vis(it) { return collapseMode && it.root !== it ? it.root.e : 1; }
   // while a group is open, the other groups sink into the background
-  function shade(it) { return vis(it) * (collapseMode && it.root !== openRoot ? 1 - 0.78 * Om : 1); }
+  function shade(it) { return vis(it) * (collapseMode && it.root !== openRoot ? 1 - 0.78 * Om : 1) * it.tv * it.sf; }
 
   var now = new Date();
   items.forEach(function (it) {
@@ -491,6 +554,7 @@
     bgStars = [];
     var r = rng(7), n = Math.round(W * H / 7000);
     for (var i = 0; i < n; i++) bgStars.push({ x: r() * W, y: r() * H, s: r() * 1.1 + 0.3, p: r() * 6.28, a: r() * 0.5 + 0.15 });
+    buildMilkyWay();
   }
 
   // where a star sits in the world: group members fan out from their first star when it opens
@@ -505,13 +569,13 @@
   function project() {
     items.forEach(function (it) {
       var dp = dispPos(it);
-      var sx = W / 2 + (dp.x - cx) * S * Z + pan.x;
-      var sy = midY + (dp.y - cy) * S * Z + pan.y;
+      var sx = W / 2 + (dp.x - cx) * S * Z * UZ + pan.x;
+      var sy = midY + (dp.y - cy) * S * Z * UZ + pan.y;
       if (sx !== it.sx || sy !== it.sy) {
         it.sx = sx; it.sy = sy;
         it.btn.style.transform = "translate(" + sx.toFixed(1) + "px," + sy.toFixed(1) + "px)";
       }
-      var hide = vis(it) < 0.05;
+      var hide = vis(it) < 0.05 || it.tv < 0.05;
       if (hide !== it.hid) { it.hid = hide; it.btn.style.display = hide ? "none" : ""; }
     });
   }
@@ -528,7 +592,7 @@
   }
   function expandGroup(root) {
     if (openRoot && openRoot !== root) openRoot.eT = 0;
-    openRoot = root; root.eT = 1; Zt = EXPAND_ZOOM;
+    openRoot = root; root.eT = 1; Zt = EXPAND_ZOOM; UZt = 1;
     var c = groupCentre(root);
     target.x = -(c.x - cx) * S * Zt;
     target.y = H * 0.36 - midY - (c.y - cy) * S * Zt;
@@ -538,7 +602,7 @@
     if (!openRoot) return;
     openRoot.eT = 0;
     if (selected && selected.root === openRoot) select(null);
-    openRoot = null; Zt = 1; target.x = target.y = 0;
+    openRoot = null; Zt = 1; UZt = 1; target.x = target.y = 0;
     collapseBtn.hidden = true;
   }
   collapseBtn.addEventListener("click", collapseGroup);
@@ -554,15 +618,16 @@
   function rgba(c, a) { return "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + a + ")"; }
 
   // one streak; dir -1 flies toward the lower left, +1 toward the lower right
-  function shootOne(t, delay, scale, dir, bright) {
+  function shootOne(t, delay, scale, dir, bright, sp) {
+    sp = sp || 1;
     var base = Math.max(W, 700);
     var ang = (24 + Math.random() * 12) * Math.PI / 180;
     shoot.push({
       x: dir < 0 ? W * (0.45 + Math.random() * 0.5) : W * (0.05 + Math.random() * 0.5),
       y: H * (0.04 + Math.random() * 0.2),
       dx: dir * Math.cos(ang), dy: Math.sin(ang),
-      v: base * 0.95 * scale, len: 150 * scale, w: 2.2 * scale, s: scale, b: bright,
-      born: t + delay, life: 1.15 / scale * 0.9
+      v: base * 0.95 * scale * sp, len: 150 * scale, w: 2.2 * scale, s: scale, b: bright,
+      born: t + delay, life: 1.15 / scale * 0.9 / sp, live: false
     });
   }
 
@@ -575,8 +640,8 @@
   // the occasional one that drifts by while she explores
   function ambientShooting(t) {
     var scale = 0.7 + Math.random() * 0.4, dir = Math.random() < 0.5 ? -1 : 1;
-    shootOne(t, 0, scale, dir, 0.8);
-    if (Math.random() < 0.25) shootOne(t, 450, scale * 0.6, dir, 0.6);
+    shootOne(t, 0, scale, dir, 0.8, 0.6);
+    if (Math.random() < 0.25) shootOne(t, 450, scale * 0.6, dir, 0.6, 0.6);
   }
 
   function drawShooting(t) {
@@ -588,6 +653,7 @@
       var p = e / m.life;
       var a = Math.min(p / 0.12, 1) * (1 - p) * m.b;
       var hx = m.x + m.dx * m.v * e, hy = m.y + m.dy * m.v * e;
+      m.hx = hx; m.hy = hy; m.live = true;
       var tx = hx - m.dx * m.len, ty = hy - m.dy * m.len;
       var g = fctx.createLinearGradient(tx, ty, hx, hy);
       g.addColorStop(0, "rgba(255,250,235,0)");
@@ -601,7 +667,39 @@
       fctx.fillStyle = hg;
       fctx.beginPath(); fctx.arc(hx, hy, r, 0, 6.2832); fctx.fill();
     }
-    fctx.lineCap = "butt";
+    // sparkles where a shooting star was caught
+    for (var bi = bursts.length - 1; bi >= 0; bi--) {
+      var bu = bursts[bi], age = (t - bu.born) / 1000;
+      if (age > 0.9) { bursts.splice(bi, 1); continue; }
+      var pa = 1 - age / 0.9;
+      fctx.strokeStyle = "rgba(255,244,214," + (0.7 * pa).toFixed(3) + ")";
+      fctx.lineWidth = 1.5;
+      fctx.beginPath(); fctx.arc(bu.x, bu.y, 8 + age * 60, 0, 6.2832); fctx.stroke();
+      for (var sp2 = 0; sp2 < 10; sp2++) {
+        var an = sp2 * 0.6283 + 0.3, dd = 6 + age * 46;
+        fctx.fillStyle = "rgba(255,240,200," + (0.9 * pa).toFixed(3) + ")";
+        fctx.beginPath(); fctx.arc(bu.x + Math.cos(an) * dd, bu.y + Math.sin(an) * dd, 1.6 * pa + 0.4, 0, 6.2832); fctx.fill();
+      }
+    }
+    fctx.lineCap = "butt"; fctx.lineWidth = 1;
+  }
+
+  function catchMeteor(px, py) {
+    for (var i = 0; i < shoot.length; i++) {
+      var m = shoot[i];
+      if (m.live && Math.hypot(px - m.hx, py - m.hy) < 46) {
+        shoot.splice(i, 1);
+        bursts.push({ x: m.hx, y: m.hy, born: performance.now() });
+        var pool = items.filter(function (o) { return !caught[o.id]; });
+        if (!pool.length) { caught = {}; pool = items; }
+        var pick = pool[Math.floor(Math.random() * pool.length)];
+        caught[pick.id] = true;
+        chime(880, 0, 0.05); chime(1174.66, 0.12, 0.04); chime(1318.51, 0.24, 0.035);
+        select(pick.id, false, true);
+        return true;
+      }
+    }
+    return false;
   }
 
   function frame(t) {
@@ -626,19 +724,61 @@
     pan.x += (target.x - pan.x) * 0.15; pan.y += (target.y - pan.y) * 0.15;
     if (Math.abs(target.x - pan.x) < 0.05) pan.x = target.x;
     if (Math.abs(target.y - pan.y) < 0.05) pan.y = target.y;
+
+    var dtms = lastFrameT ? Math.min(t - lastFrameT, 80) : 16; lastFrameT = t;
+    UZ += (UZt - UZ) * 0.14; if (Math.abs(UZt - UZ) < 0.002) UZ = UZt;
+    if (timeK !== null && timePlaying) {
+      timeK += dtms / 1000 * (items.length / 32);
+      if (timeK >= items.length) { timeK = items.length; timePlaying = false; tplay.innerHTML = "&#9654;"; }
+      updateTimeUI();
+    }
+    var tk = timeK === null ? items.length : Math.floor(timeK);
+    rootList.forEach(function (r) { r.vm = 0; r.mm = 0; });
+    items.forEach(function (it) {
+      if (it.root !== it && it.idx < tk) { it.root.vm++; if (queryActive && it.match) it.root.mm++; }
+    });
+    items.forEach(function (it) {
+      var tt = it.idx < tk ? 1 : 0;
+      it.tv += (tt - it.tv) * 0.2; if (Math.abs(tt - it.tv) < 0.01) it.tv = tt;
+      var st = !queryActive ? 1 : ((it.match || (it.root === it && it.mm > 0)) ? 1 : 0.22);
+      it.sf += (st - it.sf) * 0.18; if (Math.abs(st - it.sf) < 0.01) it.sf = st;
+    });
+    if (selected && selected.tv < 0.05) select(null);
     project();
+    var offv = Math.abs(UZ - 1) > 0.05 || Math.hypot(pan.x, pan.y) > 12 || !!openRoot;
+    if (offv !== viewOff) { viewOff = offv; viewBtn.hidden = !offv; }
+    var ZZ = Z * UZ;
 
     // background dust
     bctx.clearRect(0, 0, W, H);
+    // the far sky drifts a little slower than the memories, and leans with the phone
+    if (mw) bctx.drawImage(mw, -W * 0.15 + pan.x * 0.1 + tilt.x * 1.5, -H * 0.15 + pan.y * 0.1 + tilt.y * 1.5, W * 1.3, H * 1.3);
+    var ox = pan.x * 0.06 + tilt.x, oy = pan.y * 0.06 + tilt.y;
     for (var i = 0; i < bgStars.length; i++) {
       var s = bgStars[i], tw = reduce ? 1 : 0.65 + 0.35 * Math.sin(t / 1400 + s.p);
       bctx.fillStyle = "rgba(235,235,255," + (s.a * tw).toFixed(3) + ")";
-      bctx.fillRect(s.x, s.y, s.s, s.s);
+      bctx.fillRect(((s.x + ox) % W + W) % W, ((s.y + oy) % H + H) % H, s.s, s.s);
     }
 
     // constellation
     fctx.clearRect(0, 0, W, H);
     fctx.lineWidth = 1;
+    rootList.forEach(function (r) { r.fx = 0; r.fy = 0; r.fn = 0; r.ftop = 1e9; r.fa = 0; });
+    items.forEach(function (it) {
+      var a0 = reveal(it, el) * shade(it);
+      if (a0 > 0.05) { var rr = it.root; rr.fx += it.sx; rr.fy += it.sy; rr.fn++; rr.fa += a0; if (it.sy < rr.ftop) rr.ftop = it.sy; }
+    });
+    // soft coloured mist behind each family
+    rootList.forEach(function (r) {
+      if (r.fn < 2) return;
+      var rad = (30 + 17 * Math.sqrt(r.fn)) * Math.max(1, ZZ * 0.9);
+      var mx = r.fx / r.fn, my = r.fy / r.fn;
+      var ng = fctx.createRadialGradient(mx, my, 0, mx, my, rad);
+      ng.addColorStop(0, rgba(r.rgb, (0.085 * r.fa / r.fn).toFixed(3)));
+      ng.addColorStop(1, rgba(r.rgb, 0));
+      fctx.fillStyle = ng;
+      fctx.beginPath(); fctx.arc(mx, my, rad, 0, 6.2832); fctx.fill();
+    });
     items.forEach(function (it) {
       var a = reveal(it, el) * shade(it);
       if (a <= 0.01) return;
@@ -656,12 +796,22 @@
       });
     });
     fctx.setLineDash([]);
+    if (queryActive && matchList.length > 1) {
+      var prevM = null;
+      fctx.setLineDash([2, 5]); fctx.strokeStyle = "rgba(255,244,214,0.38)"; fctx.lineWidth = 1;
+      matchList.forEach(function (m) {
+        if (reveal(m, el) * shade(m) < 0.5) return;
+        if (prevM) { fctx.beginPath(); fctx.moveTo(prevM.sx, prevM.sy); fctx.lineTo(m.sx, m.sy); fctx.stroke(); }
+        prevM = m;
+      });
+      fctx.setLineDash([]);
+    }
 
     items.forEach(function (it) {
       var a = reveal(it, el) * shade(it);
       if (a <= 0.01) return;
       var on = it === selected, hot = it === hovered;
-      var folded = collapseMode && it.root === it && it.members ? 1 - it.e : 0;
+      var folded = collapseMode && it.root === it && it.members && it.vm ? 1 - it.e : 0;
       var beacon = it.isNewest ? 1 : (collapseMode && it.root === it && it.famNewest && folded > 0.02 ? folded : 0);
       var fam = it.root.famNewest && !it.isNewest && beacon <= 0.02 ? 1 : 0;
       var dk = (on || hot) ? 1 : 0.5 + 0.5 * it.lit;   // older stars rest at about half their light
@@ -729,6 +879,13 @@
         fctx.strokeStyle = rgba(it.rgb, 0.8);
         fctx.beginPath(); fctx.arc(it.sx, it.sy, r + 7, 0, 6.2832); fctx.stroke();
       }
+      if (queryActive && it.match) {
+        var mp = reduce ? 1 : 0.75 + 0.25 * Math.sin(t / 420 + it.phase);
+        fctx.strokeStyle = "rgba(255,255,255," + (0.85 * mp * a).toFixed(3) + ")";
+        fctx.lineWidth = 1.6;
+        fctx.beginPath(); fctx.arc(it.sx, it.sy, r + 6, 0, 6.2832); fctx.stroke();
+        fctx.lineWidth = 1;
+      }
       if (folded > 0.02) {
         var ringR = r + 9, fa = folded * a * dk;
         // faint full ring
@@ -765,9 +922,10 @@
           fctx.beginPath(); fctx.moveTo(x0, it.sy); fctx.lineTo(x1, it.sy); fctx.stroke();
         }
         fctx.lineCap = "butt"; fctx.lineWidth = 1;
-        fctx.fillStyle = "rgba(245,238,220," + (0.85 * folded * a).toFixed(3) + ")";
+        var hitN = queryActive && it.mm > 0;
+        fctx.fillStyle = hitN ? "rgba(255,226,150," + (0.95 * folded * a).toFixed(3) + ")" : "rgba(245,238,220," + (0.85 * folded * a).toFixed(3) + ")";
         fctx.font = "10px Figtree, system-ui, sans-serif"; fctx.textAlign = "center";
-        fctx.fillText("+" + it.members, it.sx, it.sy + r + 22);
+        fctx.fillText(hitN ? it.mm + " match" : "+" + it.vm, it.sx, it.sy + r + 22);
       }
       var isFresh = it.fresh || (folded > 0.02 && it.freshMember);
       if (isFresh && !reduce) {
@@ -780,7 +938,24 @@
       }
     });
 
-    if (shoot.length) drawShooting(t);
+    // constellation names, like a star chart: they fade in as she zooms, or when a family is in focus
+    rootList.forEach(function (r) {
+      if (r.fn < 2) return;
+      var focus = (hovered && hovered.root === r) || (selected && selected.root === r) || openRoot === r;
+      var za = Math.max(0, Math.min(1, (ZZ - 1.15) / 0.5));
+      var la = Math.max(focus ? 1 : 0, za) * (r.fa / r.fn);
+      if (la < 0.04) return;
+      var nm = famNames[r.id] || shortLabel(r);
+      fctx.font = "italic 15px Newsreader, Georgia, serif"; fctx.textAlign = "center";
+      var lx = r.fx / r.fn, ly = r.ftop - 24;
+      fctx.lineWidth = 3; fctx.strokeStyle = "rgba(10,14,34," + (0.6 * la).toFixed(3) + ")";
+      fctx.strokeText(nm, lx, ly);
+      fctx.fillStyle = rgba(r.rgb, (0.9 * la).toFixed(3));
+      fctx.fillText(nm, lx, ly);
+      fctx.lineWidth = 1;
+    });
+
+    if (shoot.length || bursts.length) drawShooting(t);
 
     requestAnimationFrame(frame);
   }
@@ -803,14 +978,15 @@
     cardRel.appendChild(row);
   }
 
-  function select(id, skipPan) {
+  function select(id, skipPan, note) {
     var it = id ? byId[id] : null;
     if (it && collapseMode && it.root.members && openRoot !== it.root) { expandGroup(it.root); skipPan = true; }
     selected = it;
     items.forEach(function (o) { o.btn.classList.toggle("sel", o === it); });
     if (!it) { card.classList.remove("open"); return; }
 
-    cardDate.textContent = (it.d ? "Noticed on " + fmtDate(it.d) : "") + (it.isNewest ? "  ·  one of the newest stars" : "");
+    chimeFor(it);
+    cardDate.textContent = (it.d ? "Noticed on " + fmtDate(it.d) : "") + (it.isNewest ? "  ·  one of the newest stars" : "") + (note ? "  ·  caught from a shooting star" : "");
     cardText.textContent = it.text;
     cardRel.innerHTML = "";
     var kids = items.filter(function (o) { return o.parent === it; });
@@ -824,6 +1000,7 @@
 
     // keep the chosen star visible above the card
     if (skipPan) return;
+    if (!collapseMode) { flyTo(it); return; }
     var cardH = card.offsetHeight, limit = H - cardH - 70;
     if (it.sy > limit) target.y = pan.y - (it.sy - limit);
     else if (it.sy < 110) target.y = pan.y + (110 - it.sy);
@@ -834,25 +1011,199 @@
   document.getElementById("close").addEventListener("click", function () { select(null); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") select(null); });
 
-  /* ---------- drag to explore ---------- */
-  var drag = null;
+  /* ---------- tools: chimes, search, time travel, zoom ---------- */
+  var actx = null, SCALE = [261.63, 293.66, 329.63, 392, 440, 523.25, 587.33, 659.25, 783.99, 880];
+  function chime(freq, delay, vol) {
+    if (!chimeOn) return;
+    try {
+      if (!actx) { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; actx = new AC(); }
+      if (actx.state === "suspended") actx.resume();
+      var t0 = actx.currentTime + (delay || 0);
+      [[freq, vol || 0.05, 1.1], [freq * 2, (vol || 0.05) * 0.25, 0.6]].forEach(function (p) {
+        var o = actx.createOscillator(), g = actx.createGain();
+        o.type = "sine"; o.frequency.value = p[0];
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(p[1], t0 + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + p[2]);
+        o.connect(g); g.connect(actx.destination);
+        o.start(t0); o.stop(t0 + p[2] + 0.1);
+      });
+    } catch (err) {}
+  }
+  function chimeFor(it) { chime(SCALE[hash(it.root.id) % SCALE.length], 0, 0.05); }
+  chimeBtn.addEventListener("click", function () {
+    chimeOn = !chimeOn;
+    chimeBtn.textContent = "Chimes: " + (chimeOn ? "on" : "off");
+    chimeBtn.setAttribute("aria-pressed", chimeOn ? "true" : "false");
+  });
+
+  function norm(x) { return String(x || "").toLowerCase(); }
+  function runSearch() {
+    var q = norm(qEl.value).trim();
+    queryActive = q.length >= 2;
+    var toks = q.split(/\s+/).filter(Boolean);
+    matchList = [];
+    items.forEach(function (it) {
+      var hay = norm((it.label || "") + " " + (it.text || ""));
+      it.match = queryActive && toks.every(function (t) { return hay.indexOf(t) > -1; });
+      if (it.match) matchList.push(it);
+    });
+    matchPos = -1;
+    qCount.textContent = queryActive ? (matchList.length ? matchList.length + (matchList.length > 1 ? " stars" : " star") : "no match") : "";
+  }
+  function openSearch() { searchbar.hidden = false; qEl.focus(); }
+  function closeSearch() { qEl.value = ""; runSearch(); searchbar.hidden = true; }
+  searchBtn.addEventListener("click", function () { if (searchbar.hidden) openSearch(); else closeSearch(); });
+  document.getElementById("qclose").addEventListener("click", closeSearch);
+  qEl.addEventListener("input", runSearch);
+  qEl.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && matchList.length) {
+      matchPos = (matchPos + 1) % matchList.length;
+      select(matchList[matchPos].id); e.preventDefault();
+    } else if (e.key === "Escape") closeSearch();
+  });
+
+  function fmtShort(d) { return d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }); }
+  function updateTimeUI() {
+    var k = Math.max(1, Math.min(items.length, Math.floor(timeK)));
+    trange.value = k;
+    var it = items[k - 1];
+    tlabel.textContent = (it && it.d ? fmtShort(it.d) + " · " : "") + k + " / " + items.length;
+  }
+  function openTime() {
+    select(null);
+    timeK = 1; timePlaying = true;
+    trange.max = items.length; timebar.hidden = false;
+    document.body.classList.add("timemode");
+    tplay.innerHTML = "&#10074;&#10074;"; timeBtn.textContent = "Exit time travel";
+    updateTimeUI();
+  }
+  function closeTime() {
+    timeK = null; timePlaying = false;
+    timebar.hidden = true; document.body.classList.remove("timemode");
+    timeBtn.textContent = "Time travel";
+  }
+  timeBtn.addEventListener("click", function () { if (timeK === null) openTime(); else closeTime(); });
+  document.getElementById("tclose").addEventListener("click", closeTime);
+  tplay.addEventListener("click", function () {
+    if (timeK === null) return;
+    if (timePlaying) { timePlaying = false; tplay.innerHTML = "&#9654;"; }
+    else { if (timeK >= items.length) timeK = 1; timePlaying = true; tplay.innerHTML = "&#10074;&#10074;"; }
+  });
+  trange.addEventListener("input", function () {
+    timeK = +trange.value; timePlaying = false; tplay.innerHTML = "&#9654;"; updateTimeUI();
+  });
+
+  // zoom about a point on screen (wheel, pinch), and the camera glide to a chosen star
+  function zoomAt(px, py, factor) {
+    var nu = Math.max(0.5, Math.min(5, UZ * factor)), ratio = nu / UZ;
+    if (ratio === 1) return;
+    pan.x = (px - W / 2) - ((px - W / 2) - pan.x) * ratio;
+    pan.y = (py - midY) - ((py - midY) - pan.y) * ratio;
+    target.x = pan.x; target.y = pan.y; UZ = UZt = nu;
+  }
+  function flyTo(it) {
+    UZt = Math.max(UZ, 1.5);
+    var dp = dispPos(it), zz = Z * UZt;
+    target.x = -(dp.x - cx) * S * zz;
+    target.y = H * 0.4 - midY - (dp.y - cy) * S * zz;
+  }
+  viewBtn.addEventListener("click", function () {
+    UZt = 1;
+    if (openRoot) collapseGroup(); else { target.x = target.y = 0; }
+  });
+
+  // phone tilt gently shifts the far sky
+  function onTilt(e) {
+    if (e.gamma == null) return;
+    tilt.x = Math.max(-30, Math.min(30, e.gamma)) / 30 * 12;
+    tilt.y = Math.max(-30, Math.min(30, (e.beta || 45) - 45)) / 30 * 12;
+  }
+  function askTilt() {
+    if (reduce) return;
+    try {
+      if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
+        DeviceOrientationEvent.requestPermission().then(function (r) {
+          if (r === "granted") window.addEventListener("deviceorientation", onTilt);
+        }).catch(function () {});
+      } else if (window.DeviceOrientationEvent) window.addEventListener("deviceorientation", onTilt);
+    } catch (err) {}
+  }
+
+  // a faint Milky Way band, drawn once per screen size
+  function buildMilkyWay() {
+    var w = Math.round(W * 1.3), h = Math.round(H * 1.3);
+    mw = document.createElement("canvas"); mw.width = w; mw.height = h;
+    var c = mw.getContext("2d");
+    if (!c) { mw = null; return; }
+    var r = rng(4242), len = Math.hypot(w, h);
+    c.translate(w / 2, h / 2); c.rotate(-0.62);
+    [[0.30, "rgba(150,140,220,0.07)"], [0.18, "rgba(190,170,235,0.07)"], [0.09, "rgba(255,225,200,0.05)"]].forEach(function (L) {
+      var th = h * L[0], g = c.createLinearGradient(0, -th, 0, th);
+      g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(0.5, L[1]); g.addColorStop(1, "rgba(0,0,0,0)");
+      c.fillStyle = g; c.fillRect(-len / 2, -th, len, th * 2);
+    });
+    for (var i = 0; i < 1800; i++) {
+      var x = (r() - 0.5) * len, y = (r() + r() + r() - 1.5) * h * 0.22, sz = 0.4 + r() * 0.9;
+      c.fillStyle = "rgba(235,230,255," + (0.05 + r() * 0.25).toFixed(3) + ")";
+      c.fillRect(x, y, sz, sz);
+    }
+    for (var j = 0; j < 6; j++) {
+      var lx = (r() - 0.5) * len * 0.8, ly = (r() - 0.5) * h * 0.12, lr = 30 + r() * 60;
+      var gg = c.createRadialGradient(lx, ly, 0, lx, ly, lr);
+      gg.addColorStop(0, "rgba(8,10,28,0.28)"); gg.addColorStop(1, "rgba(8,10,28,0)");
+      c.fillStyle = gg; c.beginPath(); c.arc(lx, ly, lr, 0, 6.2832); c.fill();
+    }
+  }
+
+  /* ---------- drag, pinch and wheel ---------- */
+  var pts = {}, drag = null, pinch = null;
   world.addEventListener("pointerdown", function (e) {
     if (e.target.closest(".star")) return;
-    drag = { x: e.clientX, y: e.clientY, px: pan.x, py: pan.y, moved: false };
-    world.setPointerCapture(e.pointerId); world.classList.add("drag");
+    if (catchMeteor(e.clientX, e.clientY)) return;
+    pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+    try { world.setPointerCapture(e.pointerId); } catch (err) {}
+    var ids = Object.keys(pts);
+    if (ids.length === 1) {
+      drag = { x: e.clientX, y: e.clientY, px: pan.x, py: pan.y, moved: false };
+      world.classList.add("drag");
+    } else if (ids.length === 2) {
+      var p1 = pts[ids[0]], p2 = pts[ids[1]];
+      pinch = { d: Math.hypot(p1.x - p2.x, p1.y - p2.y) }; drag = null;
+    }
   });
   world.addEventListener("pointermove", function (e) {
+    if (!pts[e.pointerId]) return;
+    pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+    var ids = Object.keys(pts);
+    if (pinch && ids.length >= 2) {
+      var p1 = pts[ids[0]], p2 = pts[ids[1]], d = Math.hypot(p1.x - p2.x, p1.y - p2.y);
+      if (pinch.d > 0 && d > 0) zoomAt((p1.x + p2.x) / 2, (p1.y + p2.y) / 2, d / pinch.d);
+      pinch.d = d; return;
+    }
     if (!drag) return;
     var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     if (Math.hypot(dx, dy) > 4) drag.moved = true;
     pan.x = target.x = drag.px + dx; pan.y = target.y = drag.py + dy;
   });
-  function endDrag() {
-    if (drag && !drag.moved) select(null);
-    drag = null; world.classList.remove("drag");
+  function endPtr(e) {
+    delete pts[e.pointerId];
+    var ids = Object.keys(pts);
+    if (ids.length < 2) pinch = null;
+    if (ids.length === 0) {
+      if (drag && !drag.moved) select(null);
+      drag = null; world.classList.remove("drag");
+    } else if (ids.length === 1 && !drag) {
+      var p = pts[ids[0]];
+      drag = { x: p.x, y: p.y, px: pan.x, py: pan.y, moved: true };
+    }
   }
-  world.addEventListener("pointerup", endDrag);
-  world.addEventListener("pointercancel", endDrag);
+  world.addEventListener("pointerup", endPtr);
+  world.addEventListener("pointercancel", endPtr);
+  world.addEventListener("wheel", function (e) {
+    e.preventDefault();
+    zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY * 0.0015));
+  }, { passive: false });
 
   window.addEventListener("resize", function () { layout(); items.forEach(function (it) { it.sx = null; }); });
 
