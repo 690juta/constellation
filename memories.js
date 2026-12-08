@@ -2135,6 +2135,97 @@ window.MEMORIES = {
       text: "Semoga cantik ku bahagia selalu dan selalu dipermudah hidupnya, dan semoga gua sehat selalu supaya bisa terus menyenangkan dan nemenin cantik ku, hahaha.",
       date: "2026-12-01",
       from: "doa-untuknya"
+    },
+    {
+      id: "boleh-beristirahat",
+      label: "Gapapa kalau lelah",
+      text: "Cantik ku, kalau suatu hari rasanya lelah banget, semoga cantik ku ga merasa bersalah karena mau beristirahat yaaa. Semoga cantik ku selalu punya waktu untuk bernapas dan menikmati hari tanpa harus memikirkan semuanya sekaligus.",
+      date: "2026-12-08",
+      from: "istirahat"
+    },
+    {
+      id: "jangan-terlalu-keras",
+      label: "Jangan terlalu keras",
+      text: "Semoga cantik ku ga terlalu keras sama diri sendiri yaaa. Gua harap cantik ku bisa liat kalau selama ini cantik ku sudah melakukan banyak hal, bahkan ketika hasilnya belum selalu sesuai dengan yang diharapkan.",
+      date: "2026-12-08",
+      from: "menghargai-diri"
+    },
+    {
+      id: "ketenangan-hati",
+      label: "Semoga selalu tenang",
+      text: "Berdoa untuk cantik ku, semoga hal-hal yang berada di luar kendali nggak terlalu banyak mengambil ketenangan cantik ku. Gua tahu nggak semuanya bisa berjalan sesuai keinginan, tapi semoga pada akhirnya semuanya tetap membawa cantik ku menuju sesuatu yang baik.",
+      date: "2026-12-08",
+      from: "doa-untuknya"
+    },
+    {
+      id: "mulai-lagi",
+      label: "Gapapa mulai lagi",
+      text: "Kalau suatu hari semuanya terasa berantakan, gapapa yaaa cantik ku. Gapapa kalau harus memulai lagi dari awal, mengubah rencana, atau mengambil jalan yang berbeda. Semoga cantik ku selalu menemukan keberanian untuk melanjutkan perjalanan.",
+      date: "2026-12-08",
+      from: "semangat"
+    },
+    {
+      id: "sangat-berharga",
+      label: "SANGAT BERHARGA",
+      text: "Cantik ku, semoga cantik ku nggak pernah mengukur berharga atau nggaknya diri sendiri dari pencapaian, pekerjaan, ataupun penilaian orang lain yaaa. Cantik ku tetap berharga, SANGAT BERHARGA bahkan di hari-hari saat rasanya belum berhasil melakukan apa-apa ehehehe.",
+      date: "2026-12-08",
+      from: "self-worth"
+    },
+    {
+      id: "hal-baik-datang",
+      label: "Semoga hal baik datang",
+      text: "Semoga hal-hal baik datang menghampiri cantik ku dari arah yang ga pernah disangka-sangka yaaa. Semoga ada kabar baik, kesempatan baru, pertemuan menyenangkan, dan banyak alasan kecil untuk merasa bahagia.",
+      date: "2026-12-08",
+      from: "doa-untuknya"
+    },
+    {
+      id: "hal-hal-kecil",
+      label: "Terima kasih untuk hal kecil",
+      text: "Terima kasih untuk hal-hal kecil yang mungkin cantik ku sendiri ga pernah menganggapnya istimewa atau bahkan ga cantik ku sadari hahaha.",
+      date: "2026-12-08",
+      from: "hal-kecil"
+    },
+    {
+      id: "setiap-versi-cantik-ku",
+      label: "Setiap versi cantik ku",
+      text: "Terima kasih sudah menjadi cantik ku yang sekarang, kemarin, dan hari besok, besok, dan besoknya lagiiiiii.",
+      date: "2026-12-08",
+      from: "setiap-versi-dirinya"
+    },
+    {
+      id: "berani-menghadapi",
+      label: "Terima kasih sudah berani",
+      text: "Terima kasih cantik ku sudah berani menghadapi banyak hal, termasuk hal-hal yang buat cantik ku takutt hehe.",
+      date: "2026-12-08",
+      from: "keberanian"
+    },
+    {
+      id: "semua-versi-dirinya",
+      label: "Semua versi dirimu",
+      text: "Terima kasihh untuk setiap versi cantik ku yang pernah ada! hahahah.",
+      date: "2026-12-08",
+      from: "apresiasi"
+    },
+    {
+      id: "tidak-pernah-menyerah",
+      label: "Kerennya cantik ku",
+      text: "Terima kasih karena cantik ku gapernah nyerahh sama diri sendiri. Kerennya cantik kuuuu.",
+      date: "2026-12-08",
+      from: "perjuangan"
+    },
+    {
+      id: "selalu-membawa-warna",
+      label: "Terima kasih sudah baik",
+      text: "Terima kasih karena cantik ku selalu baik dan bawa warna buat orang-orang di sekeliling cantik ku. Dan jangan lupa untuk baik sama diri sendiri juga yaaa cantik ku hehehe.",
+      date: "2026-12-08",
+      from: "kebaikan"
+    },
+    {
+      id: "hal-hal-yang-menggemaskan",
+      label: "Sisi kecil cantik ku",
+      text: "Terima kasihh cantik ku karena udah mau ngambek kalau cantik ku bete atau apa, makasi karena udah bingung dan akhirnya mutusin cantik ku mau makan apa hehehehe. Makasi juga karena cantik ku udah sesekali egoisss sedikit untuk diri sendiri hehehe.",
+      date: "2026-12-08",
+      from: "kebiasaan-kecil"
     }
   ]
-};
+
