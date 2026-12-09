@@ -49,7 +49,7 @@ window.MEMORIES = {
     "proud": "The Pride", "ribs": "The Grill", "colors": "The Palette", "childhood": "The Little One",
     "tag-along": "The Companion", "introvert": "The Quiet One", "into-me": "The Pull", "firstborn": "The Eldest",
     "flowers": "The Bouquet", "jogja": "The Journey", "bete-libur": "The Calendar", "music": "The Orchestra",
-    "wakes-dawn": "The Dawn", "scent": "The Fragrance", "polka-dots": "The Dots"
+    "terima-kasih-kecil": "The Thank-You Constellation", "wakes-dawn": "The Dawn", "scent": "The Fragrance", "polka-dots": "The Dots"
   },
   intro: {
     kicker: "Something I made for you",
@@ -1789,7 +1789,7 @@ window.MEMORIES = {
       id: "curug",
       label: "Sampai ke air terjun",
       text: "Waktu kita ke curug bareng sama temen lainnya, dia berhasil sampe ke air terjun, hahaha, karena sebelumnya sarapan. Kuncinya di sarapan ternyata. Dan apa pun itu, so proud of u, cantik ku.",
-      date: "2026-11-15",
+      date: "2026-11-19",
       from: "going-out"
     },
     {
@@ -2137,95 +2137,96 @@ window.MEMORIES = {
       from: "doa-untuknya"
     },
     {
-      id: "boleh-beristirahat",
-      label: "Gapapa kalau lelah",
-      text: "Cantik ku, kalau suatu hari rasanya lelah banget, semoga cantik ku ga merasa bersalah karena mau beristirahat yaaa. Semoga cantik ku selalu punya waktu untuk bernapas dan menikmati hari tanpa harus memikirkan semuanya sekaligus.",
-      date: "2026-12-08",
-      from: "istirahat"
-    },
-    {
-      id: "jangan-terlalu-keras",
-      label: "Jangan terlalu keras",
-      text: "Semoga cantik ku ga terlalu keras sama diri sendiri yaaa. Gua harap cantik ku bisa liat kalau selama ini cantik ku sudah melakukan banyak hal, bahkan ketika hasilnya belum selalu sesuai dengan yang diharapkan.",
-      date: "2026-12-08",
-      from: "menghargai-diri"
-    },
-    {
-      id: "ketenangan-hati",
-      label: "Semoga selalu tenang",
-      text: "Berdoa untuk cantik ku, semoga hal-hal yang berada di luar kendali nggak terlalu banyak mengambil ketenangan cantik ku. Gua tahu nggak semuanya bisa berjalan sesuai keinginan, tapi semoga pada akhirnya semuanya tetap membawa cantik ku menuju sesuatu yang baik.",
-      date: "2026-12-08",
+      id: "doa-lelah",
+      label: "Semoga boleh beristirahat",
+      text: "Cantik ku, kalau suatu hari rasanya lelah banget, semoga cantik ku gak merasa bersalah karena mau beristirahat ya. Semoga cantik ku selalu punya waktu untuk bernapas dan menikmati hari tanpa harus memikirkan semuanya sekaligus.",
+      date: "2026-12-09",
       from: "doa-untuknya"
     },
     {
-      id: "mulai-lagi",
-      label: "Gapapa mulai lagi",
-      text: "Kalau suatu hari semuanya terasa berantakan, gapapa yaaa cantik ku. Gapapa kalau harus memulai lagi dari awal, mengubah rencana, atau mengambil jalan yang berbeda. Semoga cantik ku selalu menemukan keberanian untuk melanjutkan perjalanan.",
-      date: "2026-12-08",
-      from: "semangat"
+      id: "doa-gak-keras",
+      label: "Jangan terlalu keras sama diri sendiri",
+      text: "Semoga cantik ku gak terlalu keras sama diri sendiri ya. Gua harap lu bisa liat kalau selama ini lu sudah melakukan banyak hal, bahkan ketika hasilnya belum selalu sesuai dengan yang diharapkan.",
+      date: "2026-12-09",
+      from: "doa-lelah"
     },
     {
-      id: "sangat-berharga",
-      label: "SANGAT BERHARGA",
-      text: "Cantik ku, semoga cantik ku nggak pernah mengukur berharga atau nggaknya diri sendiri dari pencapaian, pekerjaan, ataupun penilaian orang lain yaaa. Cantik ku tetap berharga, SANGAT BERHARGA bahkan di hari-hari saat rasanya belum berhasil melakukan apa-apa ehehehe.",
-      date: "2026-12-08",
-      from: "self-worth"
-    },
-    {
-      id: "hal-baik-datang",
-      label: "Semoga hal baik datang",
-      text: "Semoga hal-hal baik datang menghampiri cantik ku dari arah yang ga pernah disangka-sangka yaaa. Semoga ada kabar baik, kesempatan baru, pertemuan menyenangkan, dan banyak alasan kecil untuk merasa bahagia.",
-      date: "2026-12-08",
+      id: "doa-diluar-kendali",
+      label: "Semoga ketenangan tetap terjaga",
+      text: "Berdoa untuk cantik ku, semoga hal-hal yang berada di luar kendali gak terlalu banyak mengambil ketenangan cantik ku. Gua tahu gak semuanya bisa berjalan sesuai keinginan, tapi semoga pada akhirnya semuanya tetap membawa cantik ku menuju sesuatu yang baik.",
+      date: "2026-12-09",
       from: "doa-untuknya"
     },
     {
-      id: "hal-hal-kecil",
+      id: "doa-berantakan",
+      label: "Gapapa kalau berantakan",
+      text: "Kalau suatu hari semuanya terasa berantakan, gapapa ya cantik ku. Gapapa kalau harus memulai lagi dari awal, mengubah rencana, atau mengambil jalan yang berbeda. Semoga cantik ku selalu menemukan keberanian untuk melanjutkan perjalanan.",
+      date: "2026-12-09",
+      from: "doa-diluar-kendali"
+    },
+    {
+      id: "doa-berharga",
+      label: "Sangat berharga",
+      text: "Cantik ku, semoga cantik ku gak pernah mengukur berharga atau gak nya diri sendiri dari pencapaian, pekerjaan, ataupun penilaian orang lain ya. Cantik ku tetap berharga, SANGAT BERHARGA, bahkan di hari-hari pas rasanya belum berhasil melakukan apa-apa, ehehehe.",
+      date: "2026-12-09",
+      from: "doa-gak-keras"
+    },
+    {
+      id: "doa-hal-baik",
+      label: "Semoga kabar baik datang",
+      text: "Semoga hal-hal baik datang menghampiri cantik ku dari arah yang gak pernah disangka-sangka ya. Semoga ada kabar baik, kesempatan baru, pertemuan menyenangkan, dan banyak alasan kecil untuk merasa bahagia.",
+      date: "2026-12-09",
+      from: "doa-untuknya"
+    },
+    {
+      id: "terima-kasih-kecil",
       label: "Terima kasih untuk hal kecil",
-      text: "Terima kasih untuk hal-hal kecil yang mungkin cantik ku sendiri ga pernah menganggapnya istimewa atau bahkan ga cantik ku sadari hahaha.",
-      date: "2026-12-08",
-      from: "hal-kecil"
+      text: "Terima kasih untuk hal-hal kecil yang mungkin cantik ku sendiri gak pernah menganggapnya istimewa, atau gak cantik ku sadarin, hahaha.",
+      date: "2026-12-09"
     },
     {
-      id: "setiap-versi-cantik-ku",
-      label: "Setiap versi cantik ku",
+      id: "terima-kasih-besok",
+      label: "Cantik ku yang kemarin dan besok",
       text: "Terima kasih sudah menjadi cantik ku yang sekarang, kemarin, dan hari besok, besok, dan besoknya lagiiiiii.",
-      date: "2026-12-08",
-      from: "setiap-versi-dirinya"
+      date: "2026-12-09",
+      from: "terima-kasih-kecil"
     },
     {
-      id: "berani-menghadapi",
+      id: "terima-kasih-berani",
       label: "Terima kasih sudah berani",
-      text: "Terima kasih cantik ku sudah berani menghadapi banyak hal, termasuk hal-hal yang buat cantik ku takutt hehe.",
-      date: "2026-12-08",
-      from: "keberanian"
+      text: "Terima kasih cantik ku sudah berani menghadapi banyak hal, termasuk hal-hal yang buat cantik ku takut, hehe.",
+      date: "2026-12-09",
+      from: "terima-kasih-kecil"
     },
     {
-      id: "semua-versi-dirinya",
-      label: "Semua versi dirimu",
-      text: "Terima kasihh untuk setiap versi cantik ku yang pernah ada! hahahah.",
-      date: "2026-12-08",
-      from: "apresiasi"
+      id: "terima-kasih-versi",
+      label: "Setiap versi dirimu",
+      text: "Terima kasih untuk setiap versi cantik ku yang pernah ada! hahahah.",
+      date: "2026-12-09",
+      from: "terima-kasih-besok"
     },
     {
-      id: "tidak-pernah-menyerah",
-      label: "Kerennya cantik ku",
-      text: "Terima kasih karena cantik ku gapernah nyerahh sama diri sendiri. Kerennya cantik kuuuu.",
-      date: "2026-12-08",
-      from: "perjuangan"
+      id: "terima-kasih-gak-nyerah",
+      label: "Gak pernah nyerah",
+      text: "Terima kasih karena cantik ku gak pernah nyerah sama diri sendiri. Kerennya cantik ku!",
+      date: "2026-12-09",
+      from: "terima-kasih-berani"
     },
     {
-      id: "selalu-membawa-warna",
-      label: "Terima kasih sudah baik",
-      text: "Terima kasih karena cantik ku selalu baik dan bawa warna buat orang-orang di sekeliling cantik ku. Dan jangan lupa untuk baik sama diri sendiri juga yaaa cantik ku hehehe.",
-      date: "2026-12-08",
-      from: "kebaikan"
+      id: "terima-kasih-warna",
+      label: "Bawa warna buat orang lain",
+      text: "Terima kasih karena cantik ku selalu baik dan bawa warna buat orang-orang di sekeliling cantik ku. Dan jangan lupa untuk baik sama diri sendiri juga ya cantik ku, hehehe.",
+      date: "2026-12-09",
+      from: "terima-kasih-kecil",
+      links: ["comforts-others"]
     },
     {
-      id: "hal-hal-yang-menggemaskan",
-      label: "Sisi kecil cantik ku",
-      text: "Terima kasihh cantik ku karena udah mau ngambek kalau cantik ku bete atau apa, makasi karena udah bingung dan akhirnya mutusin cantik ku mau makan apa hehehehe. Makasi juga karena cantik ku udah sesekali egoisss sedikit untuk diri sendiri hehehe.",
-      date: "2026-12-08",
-      from: "kebiasaan-kecil"
+      id: "terima-kasih-ngambek",
+      label: "Ngambek, bingung, dan egois sedikit",
+      text: "Terima kasih cantik ku karena udah mau ngambek kalau cantik ku bete atau apa. Makasih karena udah bingung dan akhirnya mutusin cantik ku mau makan apa, hehehehe. Makasih juga karena cantik ku udah sesekali egois sedikit untuk diri sendiri, hehehe.",
+      date: "2026-12-09",
+      from: "terima-kasih-kecil",
+      links: ["indecisive"]
     }
   ]
-
+};
