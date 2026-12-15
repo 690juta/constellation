@@ -1789,7 +1789,7 @@ window.MEMORIES = {
       id: "curug",
       label: "Sampai ke air terjun",
       text: "Waktu kita ke curug bareng sama temen lainnya, dia berhasil sampe ke air terjun, hahaha, karena sebelumnya sarapan. Kuncinya di sarapan ternyata. Dan apa pun itu, so proud of u, cantik ku.",
-      date: "2026-11-19",
+      date: "2026-11-15",
       from: "going-out"
     },
     {
@@ -2227,6 +2227,62 @@ window.MEMORIES = {
       date: "2026-12-09",
       from: "terima-kasih-kecil",
       links: ["indecisive"]
+    },
+    {
+      id: "dicintai-dilihat",
+      label: "Merasa dicintai saat dilihat",
+      text: "Dia merasa dicintai saat being noticed, seen, and heard. Cihuy!",
+      date: "2026-12-09",
+      from: "love-languages"
+    },
+    {
+      id: "mood-gak-ada-apa",
+      label: "Mau 'apa' yang gak ada",
+      text: "Dia gampang gak mood kalau lagi mau apa, tapi 'apa'-nya gak ada. Langsung males.",
+      date: "2026-12-09",
+      from: "mood-turun"
+    },
+    {
+      id: "gampang-gampang",
+      label: "Suka bilang gampang-gampang",
+      text: "Kebiasaan suka ngomong 'gampang-gampang'.",
+      date: "2026-12-09",
+      from: "voice"
+    },
+    {
+      id: "indomie",
+      label: "Sering makan Indomie",
+      text: "Sering banget makan INDOMIE!",
+      date: "2026-12-09",
+      from: "mie-mulu"
+    },
+    {
+      id: "lebih-sering-bilang",
+      label: "Lebih sering bilang maunya",
+      text: "Sekarang udah lebih sering bilang mau makan apa atau mau apa. Bagus, lanjutkan, cantik ku!",
+      date: "2026-12-09",
+      from: "lebih-aware"
+    },
+    {
+      id: "bener-gampang-tidur",
+      label: "Bener-bener gampang tidur",
+      text: "Emang bener-bener gampang tidur...",
+      date: "2026-12-09",
+      from: "belum-ngantuk"
+    },
+    {
+      id: "main-fisik",
+      label: "Suka main fisik",
+      text: "Suka main kekerasan fisik, ckck.",
+      date: "2026-12-09",
+      from: "ngomel-mulu"
+    },
+    {
+      id: "gak-enakan-dateng",
+      label: "Kalau gak enakannya dateng",
+      text: "Nyebelin dikit kalau rasa gak enakannya dateng... tapi gapapa cantik ku, makasih sudah merasa seperti itu. Tapi gak usah dipikirin, dan GAK HARUS merasa seperti itu ya.",
+      date: "2026-12-09",
+      from: "lebih-gak-enakan"
     }
   ]
 };
