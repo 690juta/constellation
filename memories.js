@@ -2323,6 +2323,62 @@ window.MEMORIES = {
       text: "Dia gak betah kalau panas, dan suka banget ngeluh kalau udah kepanasan.",
       date: "2026-12-24",
       from: "suka-dingin"
+    },
+    {
+      id: "gak-mau-repotin",
+      label: "Gak mau repotin orang",
+      text: "Dia orangnya gak enakan banget dan gak mau repotin orang.",
+      date: "2026-12-24",
+      from: "lebih-gak-enakan"
+    },
+    {
+      id: "deserve-hal-baik",
+      label: "Deserve hal-hal baik",
+      text: "Suka mikirin juga kalau udah dikasih apa dan apa, padahal cantik ku emang deserve hal-hal baik, dan gak perlu juga buat langsung mikir mau kasih balesan apa.",
+      date: "2026-12-24",
+      from: "spoil-her"
+    },
+    {
+      id: "gak-ngebosenin",
+      label: "Gak ngebosenin",
+      text: "Gak ngebosenin orangnya, jadi pengennya ketemu terus.",
+      date: "2026-12-24",
+      from: "sering-kangen"
+    },
+    {
+      id: "gak-menahan-lagi",
+      label: "Gak menahan apa-apa lagi",
+      text: "Suka kalau cantik ku udah gak menahan apa-apa lagi, bisa nentuin apa yang cantik ku mau, baik itu hal-hal kecil atau hal besar yang emang cantik ku pengen.",
+      date: "2026-12-24",
+      from: "lebih-sering-bilang"
+    },
+    {
+      id: "ikut-sedih",
+      label: "Ikut sedih kalau dia sedih",
+      text: "Ikut sedih kalau dia sedih, dalam hal apa pun. Sedih karena hal terakhir yang kita obrolin itu juga bikin sedih, tapi semoga sikap, perlakuan, dan omongan gua bisa menenangkan hati cantik ku supaya gak sedih lagi.",
+      date: "2026-12-24",
+      from: "sadness"
+    },
+    {
+      id: "bete-gak-mau-bilang",
+      label: "Bete tapi gak mau bilang",
+      text: "Kalau bete suka gak mau ngomong bete karena apa.",
+      date: "2026-12-24",
+      from: "mood-gampang-turun"
+    },
+    {
+      id: "beli-yang-diinginkan",
+      label: "Beli yang dia pengen",
+      text: "Suka liat cantik ku beli barang yang cantik ku pengen, hehehehe. Semoga cantik ku selalu banyak rejeki dari arah yang tak terduga ya.",
+      date: "2026-12-24",
+      from: "doa-hal-baik"
+    },
+    {
+      id: "doa-hati-luas",
+      label: "Hati yang tenang dan luas",
+      text: "Semoga cantik ku bisa selalu dipertemukan hal baik dalam kondisi apa pun, semoga cantik ku juga selalu diberikan hati yang tenang dan luas supaya gak terlalu khawatir sama hal-hal yang belum terjadi, dan semoga selalu bisa dan punya kesempatan buat nemenin cantik ku apa pun kondisinya, sedih, hahaha.",
+      date: "2026-12-24",
+      from: "doa-diluar-kendali"
     }
   ]
 };
