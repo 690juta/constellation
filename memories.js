@@ -54,7 +54,12 @@ window.MEMORIES = {
   intro: {
     kicker: "Something I made for you",
     heading: "A Constellation of You",
+    video: { src: "intro.mp4", poster: "intro.jpg", credit: "Video: @qz1nn on TikTok" },
     paragraphs: [
+      "Before there was a sky to look at, there were clouds: vast clouds of gas and dust, drifting in the dark, slowly pulled together by gravity until their centers grew hot enough to ignite. That is how a star is born.",
+      "A star shines because deep inside it presses hydrogen into helium and lets the energy go as light. Small stars burn quietly for billions of years. The biggest ones live fast, and end in a blaze that scatters what they made across space.",
+      "Our own Sun is a star, about 4.6 billion years old. Our galaxy holds hundreds of billions more, and the light we see from some of them set out thousands of years ago.",
+      "Shooting stars, the streaks you sometimes catch for a second, aren't stars at all. They are tiny grains of dust and rock burning up in the air above us.",
       "Everything in this sky is something I remember about you. Some of it is big, a lot of it is small, and all of it stayed with me.",
       "Along the way you'll find the things you love: the foods and drinks you always come back to, the animals you adore, the shows and music you keep close.",
       "You'll find little pieces of how you look and sound to me: your smile, your laugh, your voice, the way you smell, the calm you carry.",
@@ -2283,6 +2288,41 @@ window.MEMORIES = {
       text: "Nyebelin dikit kalau rasa gak enakannya dateng... tapi gapapa cantik ku, makasih sudah merasa seperti itu. Tapi gak usah dipikirin, dan GAK HARUS merasa seperti itu ya.",
       date: "2026-12-09",
       from: "lebih-gak-enakan"
+    },
+    {
+      id: "jajan-kebanyakan",
+      label: "Gak enakan kalau jajan kebanyakan",
+      text: "Dia paling gak enakan kalau jajan udah kebanyakan, jadi seketika suka tiba-tiba diem kalau ditawarin mau apa.",
+      date: "2026-12-24",
+      from: "terlalu-banyak-jajan"
+    },
+    {
+      id: "taman-safari",
+      label: "Mukanya di Taman Safari",
+      text: "Lucu banget mukanya waktu di Taman Safari, keliatan seneng banget, cantik ku.",
+      date: "2026-12-24",
+      from: "sama-binatang"
+    },
+    {
+      id: "mood-gampang-turun",
+      label: "Moodnya gampang turun",
+      text: "Moodnya emang gampang turun tiba-tiba, hmmmm.",
+      date: "2026-12-24",
+      from: "mood-gak-ada-apa"
+    },
+    {
+      id: "gak-mau-ribet",
+      label: "Si paling gak mau ribet",
+      text: "Si paling gak mau ribet, padahal biasanya juga tinggal duduk doang.",
+      date: "2026-12-24",
+      from: "straightforward"
+    },
+    {
+      id: "gak-betah-panas",
+      label: "Gak betah panas",
+      text: "Dia gak betah kalau panas, dan suka banget ngeluh kalau udah kepanasan.",
+      date: "2026-12-24",
+      from: "suka-dingin"
     }
   ]
 };
